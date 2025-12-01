@@ -37,8 +37,17 @@
         }
         
         .logo {
-            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.3rem;
             font-weight: bold;
+        }
+        
+        .logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
         }
         
         .nav-links {
@@ -128,44 +137,11 @@
             margin: 0 auto;
         }
         
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-        
-        label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-            color: #2c3e50;
-        }
-        
-        input, select {
+        .google-form-embed {
             width: 100%;
-            padding: 0.8rem;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            font-size: 1rem;
-        }
-        
-        input:focus, select:focus {
-            outline: none;
-            border-color: #744d82;
-        }
-        
-        .submit-btn {
-            background: linear-gradient(135deg, #744d82, #2c3e50);
-            color: white;
-            padding: 1rem 3rem;
+            min-height: 800px;
             border: none;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            width: 100%;
-        }
-        
-        .submit-btn:hover {
-            transform: translateY(-2px);
+            border-radius: 10px;
         }
         
         .topics-grid {
@@ -187,14 +163,27 @@
             margin-bottom: 1rem;
         }
         
-        .topic-list {
-            list-style: none;
-            padding-left: 0;
+        .topic-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
         }
         
-        .topic-list li {
-            padding: 0.5rem 0;
+        .topic-table th,
+        .topic-table td {
+            padding: 0.8rem;
+            text-align: left;
             border-bottom: 1px solid #eee;
+        }
+        
+        .topic-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .topic-table tr:hover {
+            background: #f8f9fa;
         }
         
         .stage-info {
@@ -233,16 +222,37 @@
             margin-top: 4rem;
         }
         
+        .important-instructions {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 5px;
+        }
+        
+        .important-instructions h4 {
+            color: #856404;
+            margin-bottom: 1rem;
+        }
+        
+        .important-instructions ul {
+            margin-left: 1.5rem;
+        }
+        
         @media (max-width: 768px) {
             .hero h1 { font-size: 2rem; }
             .nav-links { flex-direction: column; gap: 1rem; }
+            .logo img { width: 40px; height: 40px; }
         }
     </style>
 </head>
 <body>
     <header>
         <nav>
-            <div class="logo">🏆 The Young Oratory Summit</div>
+            <div class="logo">
+                <img src="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/25841f8c-094c-47cb-b0be-566893472805/2025-12-01T00-57-36-470Z-568dcbe9-chat-image-1764550656452-0.jpg" alt="YOS Logo">
+                <span>The Young Oratory Summit</span>
+            </div>
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#registration">Register</a></li>
@@ -281,48 +291,25 @@
         <h2>Registration</h2>
         
         <div class="form-container">
-            <form id="registrationForm">
-                <div class="form-group">
-                    <label for="participantName">Participant Name *</label>
-                    <input type="text" id="participantName" name="participantName" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="class">Class *</label>
-                    <select id="class" name="class" required>
-                        <option value="">Select Class</option>
-                        <option value="6">Class VI</option>
-                        <option value="7">Class VII</option>
-                        <option value="8">Class VIII</option>
-                        <option value="9">Class IX</option>
-                        <option value="10">Class X</option>
-                        <option value="11">Class XI</option>
-                        <option value="12">Class XII</option>
-                    </select>
-                </div>
-                
-                <div class="form-group">
-                    <label for="parentsName">Parent's Name *</label>
-                    <input type="text" id="parentsName" name="parentsName" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="school">School Name *</label>
-                    <input type="text" id="school" name="school" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="whatsapp">Active WhatsApp Contact *</label>
-                    <input type="tel" id="whatsapp" name="whatsapp" placeholder="+91 XXXXXXXXXX" required>
-                </div>
-                
-                <button type="submit" class="submit-btn">Submit Registration</button>
-            </form>
+            <p style="text-align: center; margin-bottom: 2rem; font-size: 1.1rem; color: #744d82;">
+                <strong>Fill out the registration form below:</strong>
+            </p>
+            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdEXAMPLE_FORM_ID/viewform?embedded=true" 
+                    class="google-form-embed" 
+                    frameborder="0" 
+                    marginheight="0" 
+                    marginwidth="0">
+                Loading…
+            </iframe>
+            <p style="text-align: center; margin-top: 1rem; color: #666; font-size: 0.9rem;">
+                Note: To create your actual Google Form, go to <a href="https://forms.google.com" target="_blank" style="color: #744d82;">forms.google.com</a> 
+                and replace the iframe src URL above with your form's embed link.
+            </p>
         </div>
         
         <div class="stage-info" style="margin-top: 3rem;">
             <h3>📧 Stage 1 Submission</h3>
-            <p>After registration, submit your Stage 1 opinion paper or video to:</p>
+            <p>After registration, submit your Stage 1 opinion paper or recorded video to:</p>
             <p style="font-size: 1.2rem; color: #744d82; font-weight: bold; margin-top: 1rem;">
                 young.oratorysummit@gmail.com
             </p>
@@ -350,31 +337,137 @@
         <h2>Topics & Agendas</h2>
         
         <div class="stage-info">
-            <h3>📝 Stage I - Preliminary Round</h3>
-            <p>Choose ONE topic and submit either written opinion (80-100 words) OR video opinion (max 60 seconds)</p>
+            <h3>✅ STAGE I – PRELIMINARY ROUND</h3>
+            <p><strong>Choice Rule:</strong> Participants must select ONE (1) topic only</p>
+            <p style="margin-top: 1rem;"><strong>Submission Format:</strong> Written opinion (80-100 words) OR Video opinion (max 60 seconds)</p>
         </div>
         
         <div class="topics-grid">
             <div class="topic-card">
-                <h3>Category A: Grades VI-VIII</h3>
-                <ul class="topic-list">
-                    <li>1. Diversity: Strength or Weakness in the Context of India?</li>
-                    <li>2. Will India Be Self-Reliant by 2030?</li>
-                </ul>
+                <h3>📘 Category A: Grades VI–VIII</h3>
+                <p style="margin-bottom: 1rem; color: #666;">Total Topics Provided: 2</p>
+                <table class="topic-table">
+                    <thead>
+                        <tr>
+                            <th>S. No.</th>
+                            <th>Topic</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1.</td>
+                            <td>Diversity: Strength or Weakness in the Context of India? (Writing)</td>
+                        </tr>
+                        <tr>
+                            <td>2.</td>
+                            <td>Will India Be Self-Reliant by 2030?</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
             
             <div class="topic-card">
-                <h3>Category B: Grades IX-XII</h3>
-                <ul class="topic-list">
-                    <li>1. Is India's Position in Development Considerable?</li>
-                    <li>2. Justice System: Punish, Rehabilitate, or Abolish Prisons?</li>
-                </ul>
+                <h3>📕 Category B: Grades IX–XII</h3>
+                <p style="margin-bottom: 1rem; color: #666;">Total Topics Provided: 2</p>
+                <table class="topic-table">
+                    <thead>
+                        <tr>
+                            <th>S. No.</th>
+                            <th>Topic</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1.</td>
+                            <td>Is India's Position in Development Considerable? (Writing)</td>
+                        </tr>
+                        <tr>
+                            <td>2.</td>
+                            <td>Is the Primary Goal of the Justice System to Punish, to Rehabilitate, or Should We Be Working Towards Abolishing Prisons?</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
         
         <div class="stage-info" style="margin-top: 3rem;">
-            <h3>🎤 Stage II Topics (9 topics per category)</h3>
-            <p>Full topic list available in "The Code" document</p>
+            <h3>📧 Submission of Stage 1</h3>
+            <p>You are required to submit the Stage one opinion paper or recorded video to the official email of summit:</p>
+            <p style="font-size: 1.2rem; color: #744d82; font-weight: bold; margin-top: 1rem;">
+                young.oratorysummit@gmail.com
+            </p>
+        </div>
+        
+        <div class="stage-info" style="margin-top: 3rem;">
+            <h3>✅ STAGE II – ADVANCED / FINAL ROUND</h3>
+            <p><em>(Only the selected participants from Stage I shall qualify for Stage II.)</em></p>
+            <p style="margin-top: 1rem;"><strong>Choice Rule:</strong> Each participant shall be allotted or shall choose ONE (1) topic as per the summit procedure.</p>
+        </div>
+        
+        <div class="topics-grid">
+            <div class="topic-card">
+                <h3>📘 Category A: Grades VI–VIII</h3>
+                <p style="margin-bottom: 1rem; color: #666;">Total Topics Provided: 9</p>
+                <table class="topic-table">
+                    <thead>
+                        <tr>
+                            <th>S. No.</th>
+                            <th>Topic</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1.</td><td>Should We Save Our Climate or Boost Our Economy?</td></tr>
+                        <tr><td>2.</td><td>Is Honesty Always the Best Policy?</td></tr>
+                        <tr><td>3.</td><td>Is Social Media Creating More Problems Than Solutions for Students?</td></tr>
+                        <tr><td>4.</td><td>Should Animals Have the Same Rights as Humans?</td></tr>
+                        <tr><td>5.</td><td>Can Planting Trees Alone Solve Climate Change?</td></tr>
+                        <tr><td>6.</td><td>Is Space Exploration More Important Than Solving Problems on Earth?</td></tr>
+                        <tr><td>7.</td><td>Will Humans Ever Stop Needing Teachers Because of Technology?</td></tr>
+                        <tr><td>8.</td><td>Is Competition More Important Than Cooperation?</td></tr>
+                        <tr><td>9.</td><td>Should School Uniforms Be Optional?</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="topic-card">
+                <h3>📕 Category B: Grades IX–XII</h3>
+                <p style="margin-bottom: 1rem; color: #666;">Total Topics Provided: 9</p>
+                <table class="topic-table">
+                    <thead>
+                        <tr>
+                            <th>S. No.</th>
+                            <th>Topic</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1.</td><td>Is Specifism an Unsuitable Foreign Policy in the Modern World?</td></tr>
+                        <tr><td>2.</td><td>Has Modern Feminism Achieved Its Core Objective?</td></tr>
+                        <tr><td>3.</td><td>Is the Concept of Meritocracy a Myth That Perpetuates Inequality?</td></tr>
+                        <tr><td>4.</td><td>Is India Free Because of Mahatma Gandhi's Struggles or Hitler's Pressure on the British During World War II?</td></tr>
+                        <tr><td>5.</td><td>Legalising Euthanasia for Terminally Ill Adults</td></tr>
+                        <tr><td>6.</td><td>Are We Really Living in a State of Emergency?</td></tr>
+                        <tr><td>7.</td><td>The Weaponization of Interdependence: Is Economic Interdependence (e.g., Trade with China) a Guarantee for Peace or a Strategic Vulnerability?</td></tr>
+                        <tr><td>8.</td><td>Does the Use of AI for Mass Surveillance Represent a Necessary Tool for National Security or an Existential Threat to Individual Liberty and Democracy?</td></tr>
+                        <tr><td>9.</td><td>Should There Be Metal-Backed Currencies in Developing Countries?</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="important-instructions">
+            <h4>✅ IMPORTANT INSTRUCTIONS</h4>
+            <ul>
+                <li>Topics are strictly category-specific and non-transferable between grade groups.</li>
+                <li>The choice-based selection system will be strictly adhered to.</li>
+                <li>Topics may be conducted as speech, debate, or structured opinion presentation, as specified in the official rulebook.</li>
+                <li>Any violation of topic or format rules may lead to direct disqualification.</li>
+            </ul>
+            <p style="margin-top: 1.5rem; font-style: italic;">
+                <strong>With best regards,</strong><br>
+                The Organizing Committee<br>
+                Young Oratory Summit<br>
+                (YS Public School)
+            </p>
         </div>
     </section>
 
@@ -394,7 +487,7 @@
             
             <div class="stage-info">
                 <h3>📄 Download Complete Rules</h3>
-                <a href="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/25841f8c-094c-47cb-b0be-566893472805/2025-11-30T15-23-51-373Z-eb57e424-THE_CODE_-_THE_YOUNG_ORATORY_SUMMIT.pdf" 
+                <a href="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/25841f8c-094c-47cb-b0be-566893472805/2025-12-01T00-57-36-620Z-eaca36f3-THE_CODE_-_THE_YOUNG_ORATORY_SUMMIT__1_.pdf" 
                    target="_blank" 
                    style="display: inline-block; background: #744d82; color: white; padding: 1rem 2rem; 
                           text-decoration: none; border-radius: 5px; margin-top: 1rem; font-weight: bold;">
@@ -439,11 +532,6 @@
                     behavior: 'smooth'
                 });
             });
-        });
-
-        document.getElementById('registrationForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('Registration submitted! Please send your Stage 1 submission to young.oratorysummit@gmail.com');
         });
     </script>
 </body>
